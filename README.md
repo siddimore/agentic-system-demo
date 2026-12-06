@@ -6,8 +6,7 @@ A Go portfolio project that turns synthetic grant application packets into evide
 
 The runtime has two command entrypoints under `cmd/`:
 
-- `cmd/grant-review` is the original local CLI. It runs `draft` and `decide` directly and writes artifacts to local files.
-- `cmd/grant-reviewd` is the durable workflow service. Run it as `api` to serve HTTP endpoints or as `worker` to process Postgres-backed review jobs. Docker Compose starts two instances of this same program—one in each mode—alongside Postgres.
+- `cmd/grant-reviewd` is a durable workflow service. Run it as `api` to serve HTTP endpoints or as `worker` to process Postgres-backed review jobs. Docker Compose starts two instances of this same program—one in each mode—alongside Postgres.
 
 `cmd/evaluate-durable` is a test utility that submits labeled fixtures to a running durable API and checks the end-to-end review cycle. The CLI and durable service reuse the same agent implementation in `internal/review`; they differ in how cases, jobs, briefs, and decisions are submitted and persisted. Use the CLI sections below for the file-based demo, or [Run the durable workflow locally](#run-the-durable-workflow-locally) for the API, worker, and Postgres setup.
 
@@ -210,15 +209,3 @@ This Compose setup is for local development with synthetic packets; the API is b
 This project uses synthetic JSON and one fictional checklist item. The CLI stores artifacts locally; the Compose workflow adds Postgres-backed case versions, a durable job queue, leased worker claims, and persisted reviewer decisions. The API accepts a caller-supplied reviewer label and is intentionally limited to localhost development. A shared deployment still requires authenticated reviewer identities, case-level authorization, and production operational controls.
 
 For a portfolio walkthrough, show the disputed case, explain the model/tool boundary, demonstrate a stale approval being rejected, and run the evaluators. Use GitHub's repository description: **Go agent workflow for evidence retrieval, human review, and fixture evaluation using synthetic grant applications.**
-
-## Add it to GitHub
-
-Extract the project and open that directory. Create an empty repository on GitHub, then run these commands with its actual URL. You can also initialize it in GitHub Desktop and use **Publish repository**.
-
-```sh
-git init -b main
-git add .
-git commit -m "Build grant review agent and evaluation demo"
-git remote add origin https://github.com/YOUR_USERNAME/grant-review-agent.git
-git push -u origin main
-```
