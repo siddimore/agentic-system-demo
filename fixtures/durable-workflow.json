@@ -1,0 +1,9 @@
+{
+  "name": "revision-and-approval",
+  "initial_packet": "disputed",
+  "initial_expected": "uncertain",
+  "initial_action": "revise",
+  "revision_packet": "complete",
+  "revision_expected": "supported",
+  "final_action": "approve"
+}
