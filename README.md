@@ -136,14 +136,3 @@ This project uses synthetic JSON and one fictional checklist item. The CLI store
 
 For a portfolio walkthrough, show the disputed case, explain the model/tool boundary, demonstrate a stale approval being rejected, and run the evaluator. Use GitHub's repository description: **Go agent workflow for evidence retrieval, human review, and Python evaluation using synthetic grant applications.**
 
-## Add it to GitHub
-
-Extract the project and open that directory. Create an empty repository on GitHub, then run these commands with its actual URL. You can also initialize it in GitHub Desktop and use **Publish repository**.
-
-```sh
-git init -b main
-git add .
-git commit -m "Build grant review agent and evaluation demo"
-git remote add origin https://github.com/YOUR_USERNAME/grant-review-agent.git
-git push -u origin main
-```
